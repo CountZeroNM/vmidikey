@@ -138,6 +138,11 @@ clojure -M:vmidikey:tui my_song.edn      # GUI なら -M:vmidikey:gui、REPL な
 - polysted（`clojure -M:vmidikey`）の機器の一覧に `VMidiKey` が出て、録音で C4・E4・G4 とボリュームの変更が取り込まれた（polysted の開発版で確認。公開版でも UDP で送ったノートが届くことを確認）。
 - clj-kondo の警告 0。
 
+### 各 OS 向けの版（0.1.2、2026-12-11）
+
+- Windows（`.zip`）と macOS（Apple シリコンの `.dmg`）で、ウィンドウが開き、内蔵音源で音が鳴ることを確認。署名なしの警告は、上の「Java を入れずに使う」の手順で開けた。
+- Linux は、`.tar.gz` と `.deb` を作れて、`--version` で起動することを確認（ウィンドウは未確認）。
+
 ## ライセンス
 
 [MIT License](LICENSE)
