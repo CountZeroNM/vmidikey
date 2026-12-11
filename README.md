@@ -20,7 +20,21 @@ ChromeOS の Linux（Crostini）のように、ALSA の仮想 MIDI 機器（snd-
 - ほかの Java のアプリで受けるときは、受け口だけの `vmidikey-device.jar`（約 6KB、同じ Releases にあります）か、この jar を受け側の classpath に足すと、機器「VMidiKey」が見えます。
 - macOS で「開発元を確認できない」と止められたら、Control キーを押しながらクリックして「開く」。ChromeOS の Linux でウィンドウが開かないときは `DISPLAY=:0 java -jar vmidikey-0.1.1.jar`。
 
-自分で jar を作るときは `clojure -T:build uber`（`target/vmidikey-<版>.jar`）。タグ `v*` を push すると、GitHub Actions が jar を作って Releases に置きます。
+自分で jar を作るときは `clojure -T:build uber`（`target/vmidikey-<版>.jar`）。タグ `v*` を push すると、GitHub Actions が jar と各 OS 向けの版（`.github/scripts/package.sh` の jpackage を各 OS の上で実行）を作って Releases に置きます。
+
+### Java を入れずに使う（各 OS 向けの版）
+
+次のリリースから、Java を同梱した各 OS 向けの版も同じ Releases に置きます（Java のインストールは不要。そのぶん 30〜40MB ほどになります）。
+
+| OS | ファイル | 使い方 |
+|----|----------|--------|
+| Windows (x64) | `vmidikey-<版>-windows-x64.zip` | 展開して `vmidikey/vmidikey.exe` をダブルクリック |
+| macOS (Apple シリコン) | `vmidikey-<版>-macos-arm64.dmg` | 開いて `vmidikey.app` を「アプリケーション」へ |
+| Linux (x64) | `vmidikey-<版>-linux-x64.deb` | `sudo apt install ./vmidikey-<版>-linux-x64.deb`（Ubuntu 24.04 以降・Debian 13 以降）。`/opt/vmidikey/bin/vmidikey` で起動 |
+| Linux (x64) | `vmidikey-<版>-linux-x64.tar.gz` | 展開して `vmidikey/bin/vmidikey`（上の .deb が入らないディストリビューション向け） |
+
+- 署名はしていません。Windows で「Windows によって PC が保護されました」と出たら「詳細情報 → 実行」。macOS で「開けません」と出たら、システム設定の「プライバシーとセキュリティ」の下にある「このまま開く」を押します。
+- Intel の Mac では、jar の版を使ってください。
 
 ## 必要なもの（ソースから使う場合）
 
