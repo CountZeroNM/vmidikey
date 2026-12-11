@@ -14,27 +14,35 @@ ChromeOS の Linux（Crostini）のように、ALSA の仮想 MIDI 機器（snd-
 
 ## ダウンロードして試す（Clojure の開発環境は不要）
 
-[Releases](https://github.com/CountZeroNM/vmidikey/releases) から `vmidikey-0.1.2.jar`（約 5MB）をダウンロードして、`java -jar vmidikey-0.1.2.jar` かダブルクリックで開きます。必要なのは **Java 17 以上**だけです（Java 21 で確認しています。[Adoptium（Temurin）](https://adoptium.net/ja/) など）。
+### ダウンロードしてダブルクリック（Java は不要）
 
-- [polysted](https://github.com/CountZeroNM/polysted/releases) の jar には、受け口（仮想 MIDI 入力の機器「VMidiKey」）が入っています。2 つの jar を起動するだけで、polysted の録音を VMidiKey で試せます。
-- ほかの Java のアプリで受けるときは、受け口だけの `vmidikey-device.jar`（約 6KB、同じ Releases にあります）か、この jar を受け側の classpath に足すと、機器「VMidiKey」が見えます。
-- macOS で「開発元を確認できない」と止められたら、Control キーを押しながらクリックして「開く」。ChromeOS の Linux でウィンドウが開かないときは `DISPLAY=:0 java -jar vmidikey-0.1.2.jar`。
-
-自分で jar を作るときは `clojure -T:build uber`（`target/vmidikey-<版>.jar`）。タグ `v*` を push すると、GitHub Actions が jar と各 OS 向けの版（`.github/scripts/package.sh` の jpackage を各 OS の上で実行）を作って Releases に置きます。
-
-### Java を入れずに使う（各 OS 向けの版）
-
-vmidikey 0.1.2 から、Java を同梱した各 OS 向けの版も同じ Releases に置いています（Java のインストールは不要。そのぶん 30〜40MB ほどになります）。
+[Releases](https://github.com/CountZeroNM/vmidikey/releases) から、自分の OS のファイルをダウンロードします。Java が入っているので、ほかに何も入れずに使えます（30〜40MB ほど）。
 
 | OS | ファイル | 使い方 |
 |----|----------|--------|
-| Windows (x64) | `vmidikey-<版>-windows-x64.zip` | 展開して `vmidikey/vmidikey.exe` をダブルクリック |
-| macOS (Apple シリコン) | `vmidikey-<版>-macos-arm64.dmg` | 開いて `vmidikey.app` を「アプリケーション」へ |
-| Linux (x64) | `vmidikey-<版>-linux-x64.deb` | `sudo apt install ./vmidikey-<版>-linux-x64.deb`（Ubuntu 24.04 以降・Debian 13 以降）。`/opt/vmidikey/bin/vmidikey` で起動 |
+| Windows (x64) | `vmidikey-<版>-windows-x64.zip` | 展開して、`vmidikey` フォルダーの中の `vmidikey.exe` をダブルクリック |
+| macOS (Apple シリコン) | `vmidikey-<版>-macos-arm64.dmg` | 開いて、`vmidikey.app` を「アプリケーション」へドラッグ |
+| Linux (x64) | `vmidikey-<版>-linux-x64.deb` | `sudo apt install ./vmidikey-<版>-linux-x64.deb`（Ubuntu 24.04 以降・Debian 13 以降）。メニューか `/opt/vmidikey/bin/vmidikey` で起動 |
 | Linux (x64) | `vmidikey-<版>-linux-x64.tar.gz` | 展開して `vmidikey/bin/vmidikey`（上の .deb が入らないディストリビューション向け） |
 
-- 署名はしていません。Windows で「Windows によって PC が保護されました」と出たら「詳細情報 → 実行」。macOS で「開けません」と出たら、システム設定の「プライバシーとセキュリティ」の下にある「このまま開く」を押します。
-- Intel の Mac では、jar の版を使ってください。
+署名はしていないので、最初に開くときに警告が出ます。
+
+- **Windows**: 「Windows によって PC が保護されました」と出たら、「詳細情報」を押してから「実行」。
+- **macOS**: 「開けません」と出たら、システム設定の「プライバシーとセキュリティ」を開き、下のほうにある「このまま開く」を押します。
+
+[polysted](https://github.com/CountZeroNM/polysted/releases) には、受け口（仮想 MIDI 入力の機器「VMidiKey」）が入っています。VMidiKey と polysted の 2 つを起動するだけで、polysted の録音を VMidiKey で試せます。
+
+### Java がある人向け（jar）
+
+Intel の Mac など、上の表に無い環境では jar を使います。Releases から `vmidikey-0.1.2.jar`（約 5MB）をダウンロードして、`java -jar vmidikey-0.1.2.jar` かダブルクリックで開きます。必要なのは **Java 17 以上**です（Java 21 で確認しています。[Adoptium（Temurin）](https://adoptium.net/ja/) など）。
+
+- macOS で「開発元を確認できない」と止められたら、Control キーを押しながらクリックして「開く」。
+- ChromeOS の Linux でウィンドウが開かないときは `DISPLAY=:0 java -jar vmidikey-0.1.2.jar`。
+- ほかの Java のアプリで受けるときは、受け口だけの `vmidikey-device.jar`（約 6KB、同じ Releases にあります）か、この jar を受け側の classpath に足すと、機器「VMidiKey」が見えます。
+
+### 自分でビルドする
+
+jar は `clojure -T:build uber`（`target/vmidikey-<版>.jar`）で作ります。タグ `v*` を push すると、GitHub Actions が jar と各 OS 向けの版（`.github/scripts/package.sh` の jpackage を各 OS の上で実行）を作って Releases に置きます。開発の環境は次の「必要なもの」へ。
 
 ## 必要なもの（ソースから使う場合）
 
@@ -88,7 +96,7 @@ deps.edn の場合:
 
 - 変えるときは、システムプロパティ `vmidikey.latency` か環境変数 `VMIDIKEY_LATENCY`（ミリ秒）で指定します。例: `java -Dvmidikey.latency=30 -jar vmidikey-0.1.2.jar`
 - 小さくしすぎると、音がとぎれたり、プツプツ鳴ったりします。そのときは 60〜80 に上げてください。内蔵音源のしくみの都合で、実際の下限は約 35ms です。
-- 遅れの指定には Java の内部の機能を使うので、jar は manifest の `Add-Exports`、ソースからは `clojure -M:run`（`bb start`）が、その許可を付けて起動します。ほかの起動のしかたでは既定の 120ms のままになり、起動時の表示でわかります。
+- 遅れの指定には Java の内部の機能を使うので、各 OS 向けの版は起動の設定、jar は manifest の `Add-Exports`、ソースからは `clojure -M:run`（`bb start`）が、その許可を付けて起動します。ほかの起動のしかたでは既定の 120ms のままになり、起動時の表示でわかります。
 - OS の音声の出口（ChromeOS の Linux など）にも遅れがあるので、全体の遅れはこれより大きくなります。UDP で polysted に送る部分の遅れは、ほとんどありません。
 
 ### polysted で録音する
