@@ -4,6 +4,8 @@
 
 ChromeOS の Linux（Crostini）のように、ALSA の仮想 MIDI 機器（snd-virmidi）が使えず、Java の MIDI 機器の一覧に内蔵の音源しか出ない環境でも、MIDI 入力を使うアプリを試せるようにするためのものです。
 
+polysted の紹介記事（note）: [数字で曲を書く '(Lispでステップエディタを作ってみた)](https://note.com/zen_clip/n/ne028cee8c187)
+
 ```
  ┌──────────── vmidikey (このアプリ) ───────────┐        ┌────── 受け側の JVM (polysted など) ──────┐
  │ 文字キー / 画面の鍵盤 → MIDI メッセージ           │  UDP   │ VMidiKey 機器 (target/vmidikey-device.jar) │
